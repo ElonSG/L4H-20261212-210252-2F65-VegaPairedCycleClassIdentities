@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Interchanging the complementary colors reverses the two identities. Deleting one center sets its contribution to zero.",
+      "clause": "source-claim",
+      "conclusion": "Each sum equals one third of the total order minus the selected border size and the two corresponding slacks.",
+      "definitions": "The target uses the two opposite pairs of cycle sizes and rational degree slacks.",
+      "dependencies": "The neighborhoods of the corresponding opposed vertices are disjoint and miss exactly the named border and two cycle classes.",
+      "hypotheses": "Only the blow-up incidence assumptions appear. The identities are valid without degree inequalities by the disjoint-neighborhood count.",
+      "nonvacuity": "All four cycle classes are retained for every allowed deletion choice.",
+      "quantifiers": "The chosen border color and the two complementary colors range over all triples of distinct colors.",
+      "scope_and_credit": "The exact equalities in equation four point two extend algebraically to negative slacks, even though the source subsection later assumes positive slacks.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9a4ffb6f61b065531f66628e698bd22cba180143026d3cd2639e2e97c1971c83",
+  "repository": "lean4human/L4H-20261212-210252-2F65-VegaPairedCycleClassIdentities",
+  "reviewer_operation": "site-review-7Ich3ZaiWnAKZDftnpmYYFU66_bawjcyn7w8hmqHdjk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed edition location, frozen manuscript and exact Lean target were independently compared. Both byte digests and the actual clause strings match. Each sum equals one third of the total order minus the selected border size and the two corresponding slacks. The exact equalities in equation four point two extend algebraically to negative slacks, even though the source subsection later assumes positive slacks. The source location is Section 4, page 6, equation 4.2. Only the blow-up incidence assumptions appear. The identities are valid without degree inequalities by the disjoint-neighborhood count.",
+  "source_digest": "0fb408663e90301139ab964167435cf54c2fd5111c22de87909221fcc8c6f757",
+  "target_id": "proposition"
+}
