@@ -9,5 +9,35 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-210252-2F65-VegaPairedCycleClassIdentities",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For distinct colors $t,j,k$, the sum of the sizes of $V_{x_j}$ and $V_{y_k}$ equals one third of the order less the size of border $t$ and the two opposite cycle slacks of $y_j$ and $x_k$. Interchanging $j$ and $k$ gives the other identity.",
+          "title": "Complementary cycle class identities for a Vega border",
+          "value": "These identities control both the available vertex count and the edge bounds when completing a fixed border."
+        },
+        "zh": {
+          "statement": "对不同的颜色 $t,j,k$，$V_{x_j}$ 和 $V_{y_k}$ 的大小之和等于顶点数的三分之一减去颜色 $t$ 的边界大小，再减去 $y_j$ 和 $x_k$ 的余量。交换 $j$ 和 $k$ 得第二个恒等式。",
+          "title": "Vega 边界的互补环类恒等式",
+          "value": "使Vega 边界的互补环类恒等式成为可独立核验的 Lean 命题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "César Bispo",
+          "Walner Mendonça",
+          "Guilherme Oliveira Mota"
+        ],
+        "locator": "Section 4, page 6, equation 4.2",
+        "path": "README.md",
+        "prior_credit": "César Bispo Walner Mendonça Guilherme Oliveira Mota give the stated result or question.",
+        "revision": "a2e6ac45f83c7df78cb50b0264ed2c9b04c14bfc",
+        "sha256": "0fb408663e90301139ab964167435cf54c2fd5111c22de87909221fcc8c6f757"
+      },
+      "state": "preparing",
+      "target_digest": "47bbb1e4ba0ee5696b177dff3f1758d3e6ff05558c8490dad38b64d27584d379"
+    }
+  }
 }
