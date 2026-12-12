@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "gives the first identity below",
+      "id": "source-claim",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) (i : ℕ), 2 ≤ i →\n    ∀ (dY dR : Bool) (f : Fin n → VegaVertex i), VegaBlowup G dY dR f →\n      ∀ t j k : VegaColor, t ≠ j → t ≠ k → j ≠ k →\n        let x := VegaClassSize f (.cycleX j)\n        let y := VegaClassSize f (.cycleY k)\n        let otherX := VegaClassSize f (.cycleX k)\n        let otherY := VegaClassSize f (.cycleY j)\n        let border := VegaBorderSize f t\n        (x + y : ℚ) = (n : ℚ) / 3 - border -\n          VegaSlack dY dR f (.cycleY j) - VegaSlack dY dR f (.cycleX k) ∧\n        (otherX + otherY : ℚ) = (n : ℚ) / 3 - border -\n          VegaSlack dY dR f (.cycleY k) - VegaSlack dY dR f (.cycleX j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a2e6ac45f83c7df78cb50b0264ed2c9b04c14bfc",
+  "reading": {
+    "en": {
+      "contribution": "These identities control both the available vertex count and the edge bounds when completing a fixed border.",
+      "credit": "César Bispo, Walner Mendonça and Guilherme Oliveira Mota, Sparse halves above one third, December 2026 preprint.",
+      "motivation": "These identities control both the available vertex count and the edge bounds when completing a fixed border.",
+      "statement": "For distinct colors $t,j,k$, the sum of the sizes of $V_{x_j}$ and $V_{y_k}$ equals one third of the order less the size of border $t$ and the two opposite cycle slacks of $y_j$ and $x_k$. Interchanging $j$ and $k$ gives the other identity.",
+      "title": "Complementary cycle class identities for a Vega border"
+    },
+    "zh": {
+      "contribution": "形式化Vega 边界的互补环类恒等式的完整陈述。",
+      "credit": "来源为所列固定版本。",
+      "motivation": "核验Vega 边界的互补环类恒等式。",
+      "statement": "对不同的颜色 $t,j,k$，$V_{x_j}$ 和 $V_{y_k}$ 的大小之和等于顶点数的三分之一减去颜色 $t$ 的边界大小，再减去 $y_j$ 和 $x_k$ 的余量。交换 $j$ 和 $k$ 得第二个恒等式。",
+      "title": "Vega 边界的互补环类恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-210252-2F65-VegaPairedCycleClassIdentities",
+  "review_scope": {
+    "boundary_cases": "The half size uses integer division, including odd orders and the smallest allowed base index.",
+    "correspondence": {
+      "conclusion": "For distinct colors $t,j,k$, the sum of the sizes of $V_{x_j}$ and $V_{y_k}$ equals one third of the order less the size of border $t$ and the two opposite cycle slacks of $y_j$ and $x_k$. Interchanging $j$ and $k$ gives the other identity.",
+      "correspondence": "The Lean graph uses a finite vertex type and counts distinct edges in the induced graph. Base vertices and their deleted cases are represented directly.",
+      "definitions": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+      "hypotheses": "The displayed assumptions are quantified before the claimed bound, incidence invariant or existence statement.",
+      "reviewer": "site-review-7Ich3ZaiWnAKZDftnpmYYFU66_bawjcyn7w8hmqHdjk",
+      "scope": "These identities control both the available vertex count and the edge bounds when completing a fixed border.",
+      "source_statement": "Read the quoted clause in Section 4, page 6, equation 4.2 of the fixed edition."
+    },
+    "dependencies": "Mathlib finite simple graphs, finsets, finite cardinality, and rational arithmetic.",
+    "domains": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+    "nonvacuity": "The full index-two Vega base has a regular blow-up on thirty-five vertices of degree twelve.",
+    "preparer": "site-publication-a2e6ac45f83c7df78cb50b0264ed2c9b04c14bfc",
+    "reviewer": "site-review-7Ich3ZaiWnAKZDftnpmYYFU66_bawjcyn7w8hmqHdjk",
+    "source_sha256": "0fb408663e90301139ab964167435cf54c2fd5111c22de87909221fcc8c6f757",
+    "target_digest": "47bbb1e4ba0ee5696b177dff3f1758d3e6ff05558c8490dad38b64d27584d379"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "César Bispo",
+      "Walner Mendonça",
+      "Guilherme Oliveira Mota"
+    ],
+    "locator": "Section 4, page 6, equation 4.2",
+    "path": "README.md",
+    "prior_credit": "César Bispo Walner Mendonça Guilherme Oliveira Mota give the stated result or question.",
+    "revision": "a2e6ac45f83c7df78cb50b0264ed2c9b04c14bfc",
+    "sha256": "0fb408663e90301139ab964167435cf54c2fd5111c22de87909221fcc8c6f757"
+  },
+  "source_digest": "0fb408663e90301139ab964167435cf54c2fd5111c22de87909221fcc8c6f757",
+  "sources": {
+    "README.md": {
+      "sha256": "0fb408663e90301139ab964167435cf54c2fd5111c22de87909221fcc8c6f757"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ninductive VegaColor where\n  | red | blue | green\n  deriving DecidableEq\n\ninductive VegaVertex (i : ℕ) where\n  | red : Fin i → VegaVertex i\n  | blue : Fin i → VegaVertex i\n  | green : Fin (i - 1) → VegaVertex i\n  | cycleX : VegaColor → VegaVertex i\n  | cycleY : VegaColor → VegaVertex i\n  | apexX | apexY\n  deriving DecidableEq\n\ndef VegaForward {i : ℕ} : VegaVertex i → VegaVertex i → Prop\n  | .red j, .blue k => j.val ≤ k.val\n  | .blue k, .green l => k.val ≤ l.val\n  | .green l, .red j => l.val < j.val\n  | .red _, .cycleX c | .red _, .cycleY c => c = .red\n  | .blue _, .cycleX c | .blue _, .cycleY c => c = .blue\n  | .green _, .cycleX c | .green _, .cycleY c => c = .green\n  | .cycleX c, .cycleY d => c ≠ d\n  | .apexX, .cycleX _ | .apexY, .cycleY _ | .apexX, .apexY => True\n  | _, _ => False\n\ndef VegaAllowed {i : ℕ} (deleteY deleteRedZero : Bool) : VegaVertex i → Prop\n  | .apexY => deleteY = false\n  | .red j => deleteRedZero = false ∨ j.val ≠ 0\n  | _ => True\n\ndef VegaAdj {i : ℕ} (deleteY deleteRedZero : Bool) (u v : VegaVertex i) : Prop :=\n  VegaAllowed deleteY deleteRedZero u ∧ VegaAllowed deleteY deleteRedZero v ∧\n    (VegaForward u v ∨ VegaForward v u)\n\ndef VegaBlowup {n i : ℕ} (G : SimpleGraph (Fin n))\n    (deleteY deleteRedZero : Bool) (f : Fin n → VegaVertex i) : Prop :=\n  (∀ u, VegaAllowed deleteY deleteRedZero (f u)) ∧\n  (∀ v, VegaAllowed deleteY deleteRedZero v → ∃ u, f u = v) ∧\n  ∀ u v, G.Adj u v ↔ VegaAdj deleteY deleteRedZero (f u) (f v)\n\nnoncomputable def VegaClassSize {n i : ℕ} (f : Fin n → VegaVertex i) (v : VegaVertex i) : ℕ :=\n  {u | f u = v}.ncard\n\ndef VegaBorderColor {i : ℕ} : VegaVertex i → Option VegaColor\n  | .red _ => some .red\n  | .blue _ => some .blue\n  | .green _ => some .green\n  | _ => none\n\nnoncomputable def VegaBorderSize {n i : ℕ} (f : Fin n → VegaVertex i) (c : VegaColor) : ℕ :=\n  {u | VegaBorderColor (f u) = some c}.ncard\n\nnoncomputable def VegaDegree {n i : ℕ} (dY dR : Bool) (f : Fin n → VegaVertex i) (v : VegaVertex i) : ℕ :=\n  {u | VegaAdj dY dR v (f u)}.ncard\n\nnoncomputable def VegaSlack {n i : ℕ} (dY dR : Bool) (f : Fin n → VegaVertex i) (v : VegaVertex i) : ℚ :=\n  (VegaDegree dY dR f v : ℚ) - (n : ℚ) / 3\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (i : ℕ), 2 ≤ i →\n    ∀ (dY dR : Bool) (f : Fin n → VegaVertex i), VegaBlowup G dY dR f →\n      ∀ t j k : VegaColor, t ≠ j → t ≠ k → j ≠ k →\n        let x := VegaClassSize f (.cycleX j)\n        let y := VegaClassSize f (.cycleY k)\n        let otherX := VegaClassSize f (.cycleX k)\n        let otherY := VegaClassSize f (.cycleY j)\n        let border := VegaBorderSize f t\n        (x + y : ℚ) = (n : ℚ) / 3 - border -\n          VegaSlack dY dR f (.cycleY j) - VegaSlack dY dR f (.cycleX k) ∧\n        (otherX + otherY : ℚ) = (n : ℚ) / 3 - border -\n          VegaSlack dY dR f (.cycleY k) - VegaSlack dY dR f (.cycleX j)\n",
+    "state": "preparing",
+    "target_digest": "47bbb1e4ba0ee5696b177dff3f1758d3e6ff05558c8490dad38b64d27584d379"
+  },
+  "target_id": "proposition"
+}
